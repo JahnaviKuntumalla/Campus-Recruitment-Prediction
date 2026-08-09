@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Placement Prediction Result</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+
+<body>
+
+    <div class="result-page">
+
+        <div class="result-card">
+
+            <div class="result-icon">
+
+                {% if prediction == "Placed" %}
+                    <i class="fa-solid fa-circle-check"></i>
+                {% else %}
+                    <i class="fa-solid fa-circle-xmark"></i>
+                {% endif %}
+
+            </div>
+
+
+            <h1>
+                Campus Recruitment Prediction
+            </h1>
+
+
+            <h2>
+                Your Placement Prediction Result
+            </h2>
+
+
+            <p class="welcome">
+                Welcome, <strong>{{ student_name }}</strong>!
+            </p>
+
+
+            {% if prediction == "Placed" %}
+
+                <div class="result-status placed">
+
+                    <i class="fa-solid fa-graduation-cap"></i>
+
+                    PLACED
+
+                </div>
+
+
+                <p class="result-message">
+
+                    Congratulations! You are predicted to be placed.
+
+                </p>
+
+            {% else %}
+
+                <div class="result-status not-placed">
+
+                    <i class="fa-solid fa-book-open"></i>
+
+                    NOT PLACED
+
+                </div>
+
+
+                <p class="result-message">
+
+                    Don't worry! You can improve your skills
+                    and try again.
+
+                </p>
+
+            {% endif %}
+
+
+            <a href="/" class="try-again">
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+                Try Again
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+</body>
+
+</html>

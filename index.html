@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>B.Tech Campus Recruitment Eligibility Prediction</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- Professional Icons -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVIGATION BAR
+===================================================== -->
+
+<nav class="navbar">
+
+    <div class="logo-section">
+
+        <div class="logo">
+            <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+
+        <div>
+            <h2>Campus Recruitment</h2>
+            <p>ELIGIBILITY PREDICTOR</p>
+        </div>
+
+    </div>
+
+
+    <div class="nav-links">
+
+        <a href="/" class="active">
+            <i class="fa-solid fa-house"></i>
+            Home
+        </a>
+
+        <a href="#eligibility">
+            <i class="fa-solid fa-clipboard-check"></i>
+            Eligibility Check
+        </a>
+
+        <a href="#about">
+            <i class="fa-solid fa-circle-info"></i>
+            About
+        </a>
+
+        <a href="#contact">
+            <i class="fa-solid fa-envelope"></i>
+            Contact
+        </a>
+
+    </div>
+
+
+    <a href="#eligibility" class="nav-button">
+        <i class="fa-solid fa-arrow-right"></i>
+        Check Eligibility
+    </a>
+
+</nav>
+
+
+
+<!-- =====================================================
+     HERO SECTION
+===================================================== -->
+
+<section class="hero">
+
+    <div class="badge">
+
+        <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+        MACHINE LEARNING POWERED
+
+    </div>
+
+
+    <h1>
+
+        B.Tech Campus Recruitment
+
+        <br>
+
+        <span>Eligibility Prediction</span>
+
+    </h1>
+
+
+    <p>
+
+        Predict your campus placement eligibility using
+        machine learning based on your academic performance
+        and professional details.
+
+    </p>
+
+</section>
+
+
+
+<!-- =====================================================
+     PROJECT HIGHLIGHTS
+===================================================== -->
+
+<section class="highlights">
+
+
+    <!-- CARD 1 -->
+
+    <div class="highlight-card">
+
+        <div class="highlight-icon">
+            <i class="fa-solid fa-bullseye"></i>
+        </div>
+
+        <h3>Placement Insights</h3>
+
+        <p>
+            Understand the factors that can influence
+            campus recruitment outcomes.
+        </p>
+
+    </div>
+
+
+    <!-- CARD 2 -->
+
+    <div class="highlight-card">
+
+        <div class="highlight-icon">
+            <i class="fa-solid fa-brain"></i>
+        </div>
+
+        <h3>ML-Based Analysis</h3>
+
+        <p>
+            Uses a Decision Tree machine learning model
+            to analyze student information.
+        </p>
+
+    </div>
+
+
+    <!-- CARD 3 -->
+
+    <div class="highlight-card">
+
+        <div class="highlight-icon">
+            <i class="fa-solid fa-chart-simple"></i>
+        </div>
+
+        <h3>Student Assessment</h3>
+
+        <p>
+            Provides a quick assessment based on academic
+            and professional details.
+        </p>
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =====================================================
+     ELIGIBILITY FORM
+===================================================== -->
+
+<section class="form-section" id="eligibility">
+
+    <div class="form-card">
+
+
+        <!-- PERSONAL DETAILS -->
+
+        <div class="section-title">
+
+            <div class="section-icon">
+                <i class="fa-solid fa-user"></i>
+            </div>
+
+            <div>
+                <h2>Personal Details</h2>
+            </div>
+
+        </div>
+
+
+
+        <!-- IMPORTANT:
+             This form connects FRONTEND to FLASK BACKEND
+        -->
+
+        <form action="/predict" method="POST">
+
+
+            <!-- STUDENT NAME -->
+
+            <div class="form-group full-width">
+
+                <label>
+
+                    <i class="fa-solid fa-user"></i>
+
+                    Student Name
+
+                </label>
+
+
+                <input
+                    type="text"
+                    name="student_name"
+                    placeholder="Enter your full name"
+                    required>
+
+            </div>
+
+
+
+            <!-- GENDER + SPECIALIZATION -->
+
+            <div class="form-row">
+
+
+                <!-- GENDER -->
+
+                <div class="form-group">
+
+                    <label>
+
+                        <i class="fa-solid fa-venus-mars"></i>
+
+                        Gender
+
+                    </label>
+
+
+                    <select name="gender" required>
+
+                        <option value="">
+                            Select Gender
+                        </option>
+
+                        <option value="M">
+                            Male
+                        </option>
+
+                        <option value="F">
+                            Female
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <!-- B.TECH SPECIALIZATION -->
+
+                <div class="form-group">
+
+                    <label>
+
+                        <i class="fa-solid fa-code"></i>
+
+                        B.Tech Specialization
+
+                    </label>
+
+
+                    <!-- IMPORTANT:
+                         This name MUST match app.py
+                    -->
+
+                    <select name="btech_specialization" required>
+
+                        <option value="">
+                            Select Specialization
+                        </option>
+
+                        <option value="CSE">
+                            Computer Science & Engineering
+                        </option>
+
+                        <option value="ECE">
+                            Electronics & Communication Engineering
+                        </option>
+
+                        <option value="EEE">
+                            Electrical & Electronics Engineering
+                        </option>
+
+                        <option value="ME">
+                            Mechanical Engineering
+                        </option>
+
+                        <option value="CE">
+                            Civil Engineering
+                        </option>
+
+                        <option value="Other">
+                            Other
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+                 ACADEMIC RECORD
+            ================================================= -->
+
+            <div class="section-title academic-title">
+
+                <div class="section-icon">
+
+                    <i class="fa-solid fa-graduation-cap"></i>
+
+                </div>
+
+                <div>
+
+                    <h2>Academic Record</h2>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="form-row">
+
+
+                <!-- SSC -->
+
+                <div class="form-group">
+
+                    <label>
+
+                        <i class="fa-solid fa-chart-line"></i>
+
+                        SSC Percentage
+
+                    </label>
+
+
+                    <input
+                        type="number"
+                        name="ssc_p"
+                        step="0.01"
+                        min="0"
+                        max="100"
+                        placeholder="Enter SSC percentage"
+                        required>
+
+                </div>
+
+
+
+                <!-- HSC -->
+
+                <div class="form-group">
+
+                    <label>
+
+                        <i class="fa-solid fa-chart-column"></i>
+
+                        HSC Percentage
+
+                    </label>
+
+
+                    <input
+                        type="number"
+                        name="hsc_p"
+                        step="0.01"
+                        min="0"
+                        max="100"
+                        placeholder="Enter HSC percentage"
+                        required>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+                 PROFESSIONAL DETAILS
+            ================================================= -->
+
+            <div class="section-title">
+
+                <div class="section-icon">
+
+                    <i class="fa-solid fa-briefcase"></i>
+
+                </div>
+
+                <div>
+
+                    <h2>Professional Details</h2>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="form-row">
+
+
+                <!-- WORK EXPERIENCE -->
+
+                <div class="form-group">
+
+                    <label>
+
+                        <i class="fa-solid fa-building"></i>
+
+                        Work Experience
+
+                    </label>
+
+
+                    <select name="workex" required>
+
+                        <option value="">
+                            Select Work Experience
+                        </option>
+
+                        <option value="Yes">
+                            Yes
+                        </option>
+
+                        <option value="No">
+                            No
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+                 PREDICT BUTTON
+            ================================================= -->
+
+            <button
+                type="submit"
+                class="predict-button">
+
+                <i class="fa-solid fa-magnifying-glass-chart"></i>
+
+                Predict Placement
+
+            </button>
+
+
+        </form>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     ABOUT SECTION
+===================================================== -->
+
+<section class="about-section" id="about">
+
+
+    <div class="about-icon">
+
+        <i class="fa-solid fa-brain"></i>
+
+    </div>
+
+
+    <h2>About the Project</h2>
+
+
+    <p>
+
+        B.Tech Campus Recruitment Eligibility Prediction is
+        a machine-learning-based web application designed to
+        predict campus placement outcomes using student
+        academic and professional information.
+
+    </p>
+
+
+
+    <div class="about-cards">
+
+
+        <!-- OBJECTIVE -->
+
+        <div class="about-card">
+
+            <i class="fa-solid fa-bullseye"></i>
+
+            <h3>Project Objective</h3>
+
+            <p>
+
+                To provide students with a quick prediction
+                of their campus placement outcome using
+                machine learning.
+
+            </p>
+
+        </div>
+
+
+
+        <!-- MACHINE LEARNING -->
+
+        <div class="about-card">
+
+            <i class="fa-solid fa-microchip"></i>
+
+            <h3>Machine Learning</h3>
+
+            <p>
+
+                A Decision Tree classification model is used
+                to predict the placement status.
+
+            </p>
+
+        </div>
+
+
+
+        <!-- FAST ASSESSMENT -->
+
+        <div class="about-card">
+
+            <i class="fa-solid fa-bolt"></i>
+
+            <h3>Fast Assessment</h3>
+
+            <p>
+
+                Students can enter their details and receive
+                a placement assessment quickly.
+
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer id="contact">
+
+
+    <div class="footer-left">
+
+        <h3>
+
+            <i class="fa-solid fa-graduation-cap"></i>
+
+            Campus Recruitment
+
+        </h3>
+
+
+        <p>
+
+            B.Tech Eligibility Prediction System
+
+        </p>
+
+    </div>
+
+
+
+    <div class="footer-right">
+
+        <p>
+
+            <i class="fa-solid fa-brain"></i>
+
+            Machine Learning Powered
+
+        </p>
+
+
+        <p>
+
+            Python • Flask • Scikit-learn
+
+        </p>
+
+    </div>
+
+
+</footer>
+
+
+</body>
+
+</html>
